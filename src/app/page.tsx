@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { HeroLoader } from "@/components/hero-loader";
-import { Reveal } from "@/components/reveal";
 import { About } from "@/components/sections/about";
 import { Area } from "@/components/sections/area";
 import { Contact } from "@/components/sections/contact";
@@ -12,29 +10,27 @@ import { Services } from "@/components/sections/services";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Why } from "@/components/sections/why";
 import { site } from "@/content/site";
+import { getLegalProfile } from "@/lib/legal-profile";
+import { metadataBase, pageMetadata, siteOrigin } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  openGraph: {
-    type: "website",
-    locale: site.meta.locale,
-    siteName: site.name,
-    title: site.meta.title,
-    description: site.meta.description,
-    images: [{ url: site.meta.image, alt: site.hero.image.alt }],
-  },
+  ...pageMetadata("/"),
   other: { "page-type": "service", "site-kind": "other" },
 };
 
 const { contact, area } = site;
 const business = {
-  "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: site.name,
+  url: metadataBase.href,
+  logo: new URL(site.meta.icon, metadataBase).href,
+  image: new URL("/images/gebaeudereinigung.jpg", metadataBase).href,
   description: site.meta.description,
   telephone: contact.phoneInternational,
   email: contact.email,
   address: {
     "@type": "PostalAddress",
+    streetAddress: getLegalProfile().street || undefined,
     addressLocality: contact.address.locality,
     postalCode: contact.address.postalCode,
     addressCountry: contact.address.country,
@@ -46,14 +42,23 @@ const business = {
   areaServed: [...area.items, area.region],
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: site.name, url: metadataBase.href },
+    business,
+  ],
+};
+
 export default function Home() {
   return (
     <>
       <Header home />
       <main id="inhalt" className="home-main" tabIndex={-1}>
-        <HeroLoader name={site.name} {...site.hero.loading} />
-        <Hero />
-        <TrustBar />
+        <div className="home-intro">
+          <Hero />
+          <TrustBar />
+        </div>
         <Services />
         <Why />
         <Prices />
@@ -62,9 +67,8 @@ export default function Home() {
         <Area />
         <Contact />
       </main>
-      <Footer />
-      <Reveal />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business).replace(/</g, "\\u003c") }} />
+      <Footer home />
+      {siteOrigin && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />}
     </>
   );
 }

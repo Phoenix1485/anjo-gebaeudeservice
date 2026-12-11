@@ -7,8 +7,8 @@ export function Contact() {
 
   return (
     <section id={contact.id} className="section contact" aria-labelledby="contact-title">
-      <div className="wrap split" data-reveal>
-        <div className="section-heading">
+      <div className="wrap split" data-reveal-group>
+        <div className="section-heading" data-reveal>
           <h2 id="contact-title">{contact.title}</h2>
           <p>{contact.text}</p>
           <div className="button-row contact-actions">
@@ -23,7 +23,7 @@ export function Contact() {
             <span className="underline-label underline-label-visible">{site.contactPage.formLink}</span>
           </RouteLink>
         </div>
-        <div className="contact-details">
+        <div className="contact-details" data-reveal>
           <address>
             <strong>{contact.person}</strong>
             <span>{contact.address.locality} {contact.address.postalCode}</span>

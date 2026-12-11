@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { LegalPage, ProviderAddress, ProviderContact } from "@/components/legal-page";
 import { site } from "@/content/site";
 import { getLegalProfile } from "@/lib/legal-profile";
+import { pageMetadata } from "@/lib/seo";
 
 const { datenschutz } = site.legal;
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: datenschutz.title };
+export const metadata: Metadata = pageMetadata(datenschutz.href, datenschutz.title, datenschutz.intro);
 
 export default function Datenschutz() {
   const { street, hosting, logRetention, mail, transfers } = getLegalProfile();
@@ -16,12 +17,12 @@ export default function Datenschutz() {
       {(!street || !hosting || !logRetention || !mail || !transfers) && (
         <p className="legal-notice">{datenschutz.pending}</p>
       )}
-      <section>
+      <section data-reveal>
         <h2>{datenschutz.controllerTitle}</h2>
         <ProviderAddress street={street} />
         <ProviderContact />
       </section>
-      <section>
+      <section data-reveal>
         <h2>{datenschutz.hostingTitle}</h2>
         <p>{datenschutz.hostingText}</p>
         {(hosting || logRetention) && (
@@ -31,13 +32,13 @@ export default function Datenschutz() {
           </dl>
         )}
       </section>
-      <section id="kontaktformular">
+      <section id="kontaktformular" data-reveal>
         <h2>{datenschutz.contactTitle}</h2>
         <p>{datenschutz.contactText}</p>
         <p>{datenschutz.contactBasis}</p>
         <p>{datenschutz.contactStorage}</p>
       </section>
-      <section>
+      <section data-reveal>
         <h2>{datenschutz.recipientsTitle}</h2>
         <p>{datenschutz.recipientsText}</p>
         {(mail || transfers) && (
@@ -47,19 +48,19 @@ export default function Datenschutz() {
           </dl>
         )}
       </section>
-      <section>
+      <section data-reveal>
         <h2>{datenschutz.devicesTitle}</h2>
         <p>{datenschutz.devicesText}</p>
       </section>
-      <section>
+      <section data-reveal>
         <h2>{datenschutz.rightsTitle}</h2>
         <p>{datenschutz.rightsText}</p>
       </section>
-      <section>
+      <section data-reveal>
         <h2>{datenschutz.objectionTitle}</h2>
         <p>{datenschutz.objectionText}</p>
       </section>
-      <section>
+      <section data-reveal>
         <h2>{datenschutz.complaintTitle}</h2>
         <p>{datenschutz.complaintText}</p>
         <address className="legal-address">

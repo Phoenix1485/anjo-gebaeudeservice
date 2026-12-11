@@ -1,13 +1,15 @@
 import { emailHref, phoneHref, site } from "@/content/site";
 import { ButtonLabel } from "./button-label";
+import { Reveal } from "./reveal";
 import { RouteLink } from "./route-link";
+import { ScrollControls } from "./scroll-controls";
 
-export function Footer() {
+export function Footer({ home = false }: { home?: boolean }) {
   return (
     <>
       <footer className="site-footer">
-        <div className="wrap" data-reveal>
-          <div className="footer-main">
+        <div className="wrap" data-reveal-group>
+          <div className="footer-main" data-reveal>
             <div>
               <p className="footer-name">{site.name}</p>
               <div className="footer-contact">
@@ -27,7 +29,7 @@ export function Footer() {
               ))}
             </nav>
           </div>
-          <div className="footer-bottom">
+          <div className="footer-bottom" data-reveal>
             <p>{site.footer.copyright}</p>
             <a className="text-link" href={site.hero.credit.href} data-underline>
               <span className="underline-label underline-label-visible">{site.hero.credit.label}</span>
@@ -35,11 +37,12 @@ export function Footer() {
           </div>
         </div>
       </footer>
-      <div className="actionbar">
+      <ScrollControls home={home} topLabel={site.labels.backToTop}>
         <a className="button button-primary" href={phoneHref}>
           <ButtonLabel icon="phone">{site.labels.mobileCall}</ButtonLabel>
         </a>
-      </div>
+      </ScrollControls>
+      <Reveal />
     </>
   );
 }

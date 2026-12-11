@@ -43,8 +43,8 @@ NODE_EXTRA_CA_CERTS="$PWD/.local/smtp-cert.pem" \
 
 Use a Node.js host that supports Next.js server rendering and outbound SMTP. The contact form uses a server action.
 
-- Set `SITE_URL` to the public HTTPS origin before building so the homepage metadata uses the production URL.
-- Supply `BUSINESS_STREET_ADDRESS`, `PRIVACY_HOSTING`, `PRIVACY_SERVER_LOGS`, `PRIVACY_MAIL`, and `PRIVACY_TRANSFERS` on the runtime. Use the confirmed business and provider details. Fill in the identifiers and register information in [.env.example](.env.example) where applicable.
+- Set `SITE_URL` to the public HTTPS origin before building and on the runtime. The canonical URLs, sitemap, and link-preview metadata use this origin. Builds without it use `noindex` for local previews.
+- Supply `BUSINESS_STREET_ADDRESS`, `PRIVACY_HOSTING`, `PRIVACY_SERVER_LOGS`, `PRIVACY_MAIL`, and `PRIVACY_TRANSFERS` on the runtime. Set `BUSINESS_STREET_ADDRESS` at build time as well to include it in the structured business data. Use the confirmed business and provider details. Fill in the identifiers and register information in [.env.example](.env.example) where applicable.
 - Set `SMTP_HOST`, `SMTP_PORT`, and `SMTP_FROM` on the runtime, with `SMTP_USER` and `SMTP_PASSWORD` if the provider requires authentication. Port 465 uses direct TLS and other ports require STARTTLS. Use the host’s secret settings for credentials. Confirm the recipient in [src/content/site.ts](src/content/site.ts).
 
 ```sh
@@ -55,3 +55,5 @@ npm start
 ```
 
 Before making the site public, review the rendered legal pages and submit a test inquiry from the deployed site. Confirm it arrives in the intended mailbox and replying addresses the sender.
+
+After launch, verify the site in [Google Search Console](https://search.google.com/search-console/) and submit `/sitemap.xml`. For HTML-tag verification, set `GOOGLE_SITE_VERIFICATION` to the token Google provides and rebuild.

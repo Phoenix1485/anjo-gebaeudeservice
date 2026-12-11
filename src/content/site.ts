@@ -8,10 +8,11 @@ import markus from "../../public/images/dr-markus.png";
 import qualitaet from "../../public/images/qualitaet.png";
 import termine from "../../public/images/termine.png";
 import produkte from "../../public/images/produkte.png";
+import practiceReception from "../../public/images/praxis-empfang-platzhalter.webp";
+import neighborhood from "../../public/images/wohnstrasse-platzhalter.webp";
 
 type CopyBlock = { title: string; text: string };
 type Picture = { src: StaticImageData; alt: string };
-type BrandMark = { kind: "legacy" | "symbol"; src: StaticImageData | string };
 type Testimonial = { quote: string; name: string; location: string; avatar?: Picture };
 export type InquiryFieldName = "name" | "area" | "frequency" | "size" | "email" | "phone" | "notes";
 type InquiryField = {
@@ -77,6 +78,7 @@ export const site = {
   navigation: Object.values(links),
   labels: {
     routeLoading: "Seite wird geladen …",
+    skipLoading: "Weiter zur Seite",
     skip: "Zum Inhalt",
     mainNav: "Hauptnavigation",
     menuOpen: "Menü",
@@ -85,20 +87,20 @@ export const site = {
     call: "Jetzt anrufen",
     email: "Oder E-Mail schreiben",
     back: "Zurück zur Startseite",
+    backToTop: "Nach oben",
   },
   meta: {
     title: `Gebäudereinigung in Darmstadt | ${name}`,
-    description: heroText,
-    image: "/images/gebaeudereinigung.jpg",
+    description: "Zuverlässige Reinigung für Büros, Praxen und Haushalte in Darmstadt und Umgebung. Jetzt ein kostenloses Angebot anfragen.",
+    image: { url: "/images/link-vorschau.png", width: 1200, height: 630, alt: `${name} – Gebäudereinigung in Darmstadt` },
     icon: "/images/app-icon.png",
     locale: "de_DE",
   },
-  logo: { kind: "legacy", src: logo } as BrandMark,
+  logo,
   hero: {
     title: heroTitle,
     text: heroText,
     priceLink: "Preise ansehen",
-    loading: { status: "Titelbild lädt …", skipLabel: "Weiter zur Seite" },
     call: `Jetzt anrufen: ${phone}`,
     offer: "Kostenloses Angebot anfragen",
     image: { src: hero, alt: "Zwei Reinigungskräfte bei der Glasreinigung in einem Bürogebäude" } satisfies Picture,
@@ -111,6 +113,7 @@ export const site = {
   services: {
     id: links.services.id,
     title: links.services.label,
+    image: practiceReception,
     items: [
       { title: "Büro- & Praxisreinigung", text: "Wir reinigen außerhalb Ihrer Öffnungszeiten, diskret und hygienisch, abgestimmt auf Ihre Abläufe." },
       { title: "Haushaltsreinigung", text: "Gründliche Reinigung für Wohnungen und Häuser, regelmäßig oder nach Bedarf." },
@@ -173,6 +176,7 @@ export const site = {
   },
   area: {
     title: "Einsatzgebiet",
+    image: neighborhood,
     items: area,
     vicinity: "und Umgebung",
     region: "Darmstadt und Umgebung",

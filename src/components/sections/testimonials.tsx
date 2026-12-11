@@ -6,11 +6,11 @@ export function Testimonials() {
 
   return (
     <section className="section testimonials" aria-labelledby="testimonials-title">
-      <div className="wrap" data-reveal>
-        <h2 id="testimonials-title">{testimonials.title}</h2>
-        <div className="review-grid">
+      <div className="wrap">
+        <h2 id="testimonials-title" data-reveal>{testimonials.title}</h2>
+        <div className="review-grid" data-reveal-group>
           {testimonials.items.map(({ quote, name, location, avatar }) => (
-            <figure className="card review" key={name}>
+            <figure className="card review" key={name} data-reveal>
               <blockquote><p>„{quote}“</p></blockquote>
               <figcaption>
                 {avatar && (

@@ -7,19 +7,19 @@ export function Why() {
 
   return (
     <section className="section why" aria-labelledby="why-title">
-      <div className="wrap" data-reveal>
+      <div className="wrap">
         <div className="split">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <h2 id="why-title">{why.title}</h2>
             <p>{why.text}</p>
           </div>
-          <ul className="check-list why-list" role="list">
-            {why.items.map(item => <li key={item}><Icon name="check" /><span>{item}</span></li>)}
+          <ul className="check-list why-list" role="list" data-reveal-group>
+            {why.items.map(item => <li key={item} data-reveal><Icon name="check" /><span>{item}</span></li>)}
           </ul>
         </div>
-        <ul className="highlight-list" role="list">
+        <ul className="highlight-list" role="list" data-reveal-group>
           {why.highlights.map(({ title, icon }) => (
-            <li key={title}>
+            <li key={title} data-reveal>
               <span className="image-zoom highlight-icon">
                 <Image {...icon} width={48} height={48} sizes="48px" placeholder="blur" />
               </span>

@@ -8,7 +8,7 @@ export function SimplePage({ title, text }: { title: string; text: string }) {
     <>
       <Header />
       <main className="section simple-page" id="inhalt" tabIndex={-1}>
-        <div className="wrap section-heading">
+        <div className="wrap section-heading" data-enter>
           <h1>{title}</h1>
           <p>{text}</p>
           <RouteLink className="button button-secondary" href="/" loadingLabel={site.labels.routeLoading} data-underline>

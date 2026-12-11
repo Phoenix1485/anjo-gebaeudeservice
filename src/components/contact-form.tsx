@@ -19,7 +19,7 @@ export function ContactForm({ copy, available, privacyHref, loadingLabel }: Prop
   const message = state.status === "idle" ? (!available && copy.unavailable) : copy[state.status];
 
   return (
-    <form className="card inquiry-form" action={submit}>
+    <form className="card inquiry-form" action={submit} data-reveal>
       <p className="inquiry-hint">{copy.requiredHint}</p>
       {message && (
         <p className="inquiry-status" data-status={state.status} role={state.status === "invalid" || state.status === "failed" ? "alert" : "status"}>

@@ -10,7 +10,7 @@ export function LegalPage({ title, intro, children }: { title: string; intro: st
       <main className="document-page" id="inhalt" tabIndex={-1}>
         <div className="wrap">
           <div className="document-column">
-            <div className="section-heading">
+            <div className="section-heading" data-enter>
               <h1>{title}</h1>
               <p>{intro}</p>
             </div>

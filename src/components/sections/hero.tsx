@@ -10,11 +10,11 @@ export function Hero() {
 
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="wrap hero-layout">
-        <div className="hero-copy">
-          <h1 id="hero-title">{hero.title}</h1>
-          <p className="hero__lead">{hero.text}</p>
-          <div className="button-row hero-actions">
+      <div className="wrap hero-layout" data-reveal-group>
+        <div className="hero-copy" data-reveal-group>
+          <h1 id="hero-title" data-enter data-reveal>{hero.title}</h1>
+          <p className="hero__lead" data-enter data-reveal>{hero.text}</p>
+          <div className="button-row hero-actions" data-enter data-reveal>
             <a className="button button-primary" href={phoneHref}>
               <ButtonLabel icon="phone">{hero.call}</ButtonLabel>
             </a>
@@ -23,7 +23,7 @@ export function Hero() {
             </RouteLink>
           </div>
         </div>
-        <div className="hero-media">
+        <div className="hero-media" data-enter data-reveal>
           <div className="hero-image photo">
             <Image
               {...hero.image}
@@ -52,9 +52,9 @@ export function Hero() {
 export function TrustBar() {
   return (
     <section className="trust-bar" aria-label={site.trust.label}>
-      <ul className="wrap trust-list" role="list" data-reveal>
+      <ul className="wrap trust-list" role="list" data-reveal-group>
         {site.trust.items.map(item => (
-          <li key={item}><Icon name="check" /><span>{item}</span></li>
+          <li key={item} data-reveal><Icon name="check" /><span>{item}</span></li>
         ))}
       </ul>
     </section>

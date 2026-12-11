@@ -4,28 +4,30 @@ import { useEffect } from "react";
 
 export function Reveal() {
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof IntersectionObserver === "undefined") return;
 
-    const slides = [...document.querySelectorAll("[data-reveal]")].filter(
-      element => element.getBoundingClientRect().top >= window.innerHeight,
+    const elements = [...document.querySelectorAll<HTMLElement>("[data-reveal]")].filter(
+      element => element.dataset.reveal !== "shown" && element.getBoundingClientRect().top >= window.innerHeight,
     );
 
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
 
-        entry.target.removeAttribute("data-reveal-ready");
+        entry.target.setAttribute("data-reveal", "shown");
         observer.unobserve(entry.target);
       }
-    }, { rootMargin: "0px 0px -24px 0px" });
+    });
 
-    slides.forEach(element => {
-      element.setAttribute("data-reveal-ready", "");
+    elements.forEach(element => {
+      element.dataset.reveal = "pending";
       observer.observe(element);
     });
     return () => {
       observer.disconnect();
-      slides.forEach(element => element.removeAttribute("data-reveal-ready"));
+      elements.forEach(element => {
+        if (element.dataset.reveal === "pending") element.dataset.reveal = "";
+      });
     };
   }, []);
 
