@@ -2,6 +2,7 @@
 /.next/
 /out/
 /.taste-skill/
+/.local/
 /next-env.d.ts
 *.tsbuildinfo
 /.env*
