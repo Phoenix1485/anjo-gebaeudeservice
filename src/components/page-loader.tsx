@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { createContext, type CSSProperties, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { Button, ButtonInner } from "./button";
 
 const minimumVisibleMs = 450;
 const navigationTimeoutMs = 1800;
@@ -115,9 +116,9 @@ export function PageLoader({ name, icon, status, skipLabel, children }: Props) {
           </div>
           <p className="page-loader-name">{name}</p>
           <p className="page-loader-status" role="status">{loading?.label ?? status}</p>
-          <button type="button" className="button button-secondary" onClick={dismiss} data-underline>
-            <span className="underline-label">{skipLabel}</span>
-          </button>
+          <Button appearance="secondary" onClick={dismiss} data-underline>
+            <ButtonInner><span className="underline-label">{skipLabel}</span></ButtonInner>
+          </Button>
         </div>
       </div>
       {children}

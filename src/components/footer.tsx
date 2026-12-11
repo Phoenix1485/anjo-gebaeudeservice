@@ -1,5 +1,5 @@
 import { emailHref, phoneHref, site } from "@/content/site";
-import { ButtonLabel } from "./button-label";
+import { ButtonContent, buttonStyle } from "./button";
 import { Reveal } from "./reveal";
 import { RouteLink } from "./route-link";
 import { ScrollControls } from "./scroll-controls";
@@ -38,8 +38,8 @@ export function Footer({ home = false }: { home?: boolean }) {
         </div>
       </footer>
       <ScrollControls home={home} topLabel={site.labels.backToTop}>
-        <a className="button button-primary" href={phoneHref}>
-          <ButtonLabel icon="phone">{site.labels.mobileCall}</ButtonLabel>
+        <a {...buttonStyle({ appearance: "primary", variant: "fill" })} href={phoneHref}>
+          <ButtonContent icon="phone" variant="fill">{site.labels.mobileCall}</ButtonContent>
         </a>
       </ScrollControls>
       <Reveal />

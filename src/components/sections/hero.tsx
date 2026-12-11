@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { phoneHref, site } from "@/content/site";
-import { ButtonLabel } from "../button-label";
+import { ButtonContent, buttonStyle } from "../button";
 import { Icon } from "../icons";
 import { RouteLink } from "../route-link";
 
@@ -15,11 +15,11 @@ export function Hero() {
           <h1 id="hero-title" data-enter data-reveal>{hero.title}</h1>
           <p className="hero__lead" data-enter data-reveal>{hero.text}</p>
           <div className="button-row hero-actions" data-enter data-reveal>
-            <a className="button button-primary" href={phoneHref}>
-              <ButtonLabel icon="phone">{hero.call}</ButtonLabel>
+            <a {...buttonStyle({ appearance: "primary", variant: "fill" })} href={phoneHref}>
+              <ButtonContent icon="phone" variant="fill">{hero.call}</ButtonContent>
             </a>
-            <RouteLink className="button button-secondary" href={contactPage.href} loadingLabel={site.labels.routeLoading}>
-              <ButtonLabel>{hero.offer}</ButtonLabel>
+            <RouteLink {...buttonStyle({ appearance: "secondary", variant: "roll" })} href={contactPage.href} loadingLabel={site.labels.routeLoading}>
+              <ButtonContent variant="roll">{hero.offer}</ButtonContent>
             </RouteLink>
           </div>
         </div>
@@ -36,10 +36,12 @@ export function Hero() {
               sizes="(min-width: 120rem) 586px, (min-width: 90rem) calc(20.833vw + 186px), (min-width: 81rem) 486px, (min-width: 58rem) 38vw, 92vw"
             />
           </div>
-          <a className="hero-rate" href={`#${prices.id}`} data-underline>
+          <a {...buttonStyle({ variant: "icon", className: "hero-rate" })} href={`#${prices.id}`}>
             <span>
               <strong>{primaryOffer.title}</strong>
-              <span className="hero-rate-link underline-label underline-label-visible">{hero.priceLink}</span>
+              <span className="hero-rate-link">
+                <ButtonContent variant="icon" icon="arrow-up-right" iconPosition="end">{hero.priceLink}</ButtonContent>
+              </span>
             </span>
             <span className="hero-rate-value">{prices.from} <strong>{primaryOffer.amount}</strong> {prices.unit}</span>
           </a>

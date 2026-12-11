@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Icon } from "./icons";
+import { Button } from "./button";
 
 export function ScrollControls({ home, topLabel, children }: { home: boolean; topLabel: string; children: ReactNode }) {
   const actionBar = useRef<HTMLDivElement>(null);
@@ -37,17 +37,16 @@ export function ScrollControls({ home, topLabel, children }: { home: boolean; to
   return (
     <div className="scroll-controls" data-trust-at-bottom={trustAtBottom || undefined}>
       <div className="actionbar" ref={actionBar}>{children}</div>
-      <button
-        type="button"
-        className="back-to-top pressable"
+      <Button
+        variant="icon"
+        icon="arrow-up"
+        className="back-to-top"
         aria-label={topLabel}
         title={topLabel}
         data-visible={backToTopVisible || undefined}
         inert={!backToTopVisible}
         onClick={scrollToTop}
-      >
-        <Icon name="arrow-up" />
-      </button>
+      />
     </div>
   );
 }

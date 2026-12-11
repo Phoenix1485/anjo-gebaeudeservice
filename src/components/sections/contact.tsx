@@ -1,5 +1,5 @@
 import { emailHref, phoneHref, site } from "@/content/site";
-import { ButtonLabel } from "../button-label";
+import { ButtonContent, buttonStyle } from "../button";
 import { RouteLink } from "../route-link";
 
 export function Contact() {
@@ -12,11 +12,11 @@ export function Contact() {
           <h2 id="contact-title">{contact.title}</h2>
           <p>{contact.text}</p>
           <div className="button-row contact-actions">
-            <a className="button button-primary" href={phoneHref}>
-              <ButtonLabel icon="phone">{labels.call}</ButtonLabel>
+            <a {...buttonStyle({ appearance: "primary", variant: "fill" })} href={phoneHref}>
+              <ButtonContent icon="phone" variant="fill">{labels.call}</ButtonContent>
             </a>
-            <a className="button button-secondary" href={emailHref}>
-              <ButtonLabel icon="mail">{labels.email}</ButtonLabel>
+            <a {...buttonStyle({ appearance: "secondary", variant: "magnetic" })} href={emailHref}>
+              <ButtonContent icon="mail">{labels.email}</ButtonContent>
             </a>
           </div>
           <RouteLink className="text-link contact-form-link" href={site.contactPage.href} loadingLabel={site.labels.routeLoading} data-underline>

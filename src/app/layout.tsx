@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ButtonFeedback } from "@/components/button-feedback";
 import { PageLoader } from "@/components/page-loader";
 import { UnderlineDirection } from "@/components/underline-direction";
 import { site } from "@/content/site";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </PageLoader>
         <UnderlineDirection />
+        <ButtonFeedback />
       </body>
     </html>
   );

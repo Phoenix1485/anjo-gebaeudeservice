@@ -1,5 +1,5 @@
 import { phoneHref, site } from "@/content/site";
-import { ButtonLabel } from "./button-label";
+import { ButtonContent, ButtonInner, buttonStyle } from "./button";
 import { HeaderScrollState } from "./header-scroll-state";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
@@ -14,8 +14,8 @@ export function Header({ home = false }: { home?: boolean }) {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <a className="skip-link button button-primary" href="#inhalt" data-underline>
-          <span className="underline-label">{site.labels.skip}</span>
+        <a {...buttonStyle({ appearance: "primary", className: "skip-link" })} href="#inhalt" data-underline>
+          <ButtonInner><span className="underline-label">{site.labels.skip}</span></ButtonInner>
         </a>
         <Logo />
         <nav className="desktop-nav" aria-label={site.labels.mainNav}>
@@ -25,8 +25,8 @@ export function Header({ home = false }: { home?: boolean }) {
             </RouteLink>
           ))}
         </nav>
-        <a className="button button-primary header-call" href={phoneHref}>
-          <ButtonLabel icon="phone">{site.contact.phone}</ButtonLabel>
+        <a {...buttonStyle({ appearance: "primary", variant: "fill", className: "header-call" })} href={phoneHref}>
+          <ButtonContent icon="phone" variant="fill">{site.contact.phone}</ButtonContent>
         </a>
         <MobileMenu
           links={links}
